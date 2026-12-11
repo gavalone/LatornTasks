@@ -1,0 +1,8 @@
+dotenv==0.9.9
+langchain==1.0.3
+langchain-community==0.4.1
+langchain-core==1.7.7
+langchain-huggingface==1.0.1
+langchain-openai==1.0.2
+langgraph==1.0.2
+openai==2.7.1

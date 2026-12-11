@@ -1,0 +1,54 @@
+prompts:
+  examples:
+    - question: |
+        Как получить из таблицы все заказы, стоимость которых превышает 1000 рублей?
+      answer: |
+        Для этого используется SQL-оператор SELECT вместе с условием WHERE. SELECT выбирает данные из таблицы, а WHERE фильтрует строки по заданному условию.
+        SELECT *
+        FROM orders
+        WHERE price > 1000;
+        SELECT * означает, что нужно получить все столбцы таблицы orders. Условие WHERE price > 1000 оставляет только те записи, в которых стоимость заказа больше 1000.
+    - question: |
+        Как избежать ошибки при делении числа на ноль и вывести пользователю понятное сообщение?
+      answer: |
+        Для обработки ошибок в Python используется конструкция try-except. Код, который может вызвать исключение, помещается в блок try, а обработка ошибки выполняется в except.
+        a = 10
+        b = 0
+        try:
+        result = a / b
+        print(result)
+        except ZeroDivisionError:
+        print("Нельзя делить на ноль!")
+        При попытке разделить число на ноль Python вызывает исключение ZeroDivisionError. Блок except перехватывает его, поэтому программа не завершается аварийно, а выводит сообщение об ошибке.
+    - question: |
+        Как отправить POST-запрос на сервер из Python и передать ему данные пользователя в формате JSON?
+      answer: |
+        Для отправки HTTP-запросов можно использовать библиотеку requests. Метод post() отправляет данные на сервер. Параметр json позволяет передать Python-словарь, который библиотека автоматически преобразует в JSON.
+        import requests
+        url = "https://example.com/api/users"
+        user = {
+        "name": "Анна",
+        "age": 25
+        }
+        response = requests.post(url, json=user)
+        print(response.status_code)
+        print(response.json())
+        requests.post() отправляет POST-запрос с данными пользователя. response.status_code возвращает HTTP-статус ответа сервера, а response.json() преобразует JSON-ответ в Python-объект.
+        Для выполнения примера библиотека устанавливается командой pip install requests, а вместо адреса example.com необходимо указать реальный API.
+    - question: |
+        Как сохранить словарь Python в JSON-файл, чтобы потом можно было загрузить его обратно в программу?
+      answer: |
+        Для работы с JSON в Python используется встроенный модуль json. Метод dump() записывает Python-объект в файл в формате JSON, а load() позволяет прочитать и преобразовать JSON обратно в Python-объект.
+        import json
+        user = {
+        "name": "Иван",
+        "age": 22,
+        "city": "Москва"
+        }
+        with open("user.json", "w", encoding="utf-8") as file:
+          json.dump(user, file, ensure_ascii=False, indent=4)
+        with open("user.json", "r", encoding="utf-8") as file:
+          loaded_user = json.load(file)
+        print(loaded_user)
+        В первом блоке open() файл открывается для записи ("w"), а json.dump() сохраняет в него словарь. Параметр ensure_ascii=False позволяет записывать русские символы без преобразования в Unicode-последовательности.
+        Во втором блоке файл открывается для чтения ("r"), а json.load() восстанавливает словарь Python.
